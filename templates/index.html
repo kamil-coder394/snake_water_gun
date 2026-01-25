@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Snake Water Gun</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <h1>🐍 Snake Water Gun 🔫</h1>
+
+  <button onclick="play('snake')">Snake</button>
+  <button onclick="play('water')">Water</button>
+  <button onclick="play('gun')">Gun</button>
+
+  <h2 id="output"></h2>
+
+  <script>
+    function play(choice) {
+      fetch('/play', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ choice: choice })
+      })
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('output').innerText =
+          `You chose ${data.user}, Computer chose ${data.computer} → ${data.result}`;
+      });
+    }
+  </script>
+
+</body>
+</html>
